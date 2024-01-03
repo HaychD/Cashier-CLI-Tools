@@ -76,7 +76,7 @@ function handleDashCmd(cmd) {
                 var cigUpc = prompt('UPC => ').trim();
                 var cigDesc = "";
 
-                if(cigDb[cigUpc] || cigUpc.length <= 0 || !isNumeric(cigUpc)) {
+                if(cigDb[cigUpc] || cigUpc.length <= 3 || !isNumeric(cigUpc)) {
                     console.log('Please enter a unique UPC code to add to DB.\n');
                     continue;
                 }
@@ -94,9 +94,28 @@ function handleDashCmd(cmd) {
             }
             break;
         case "cigcnt":
-            console.log('\n======================\nCigarette Count\n======================\n');
-            
+            console.log('\n======================\nCigarette Counter\n======================\n');
 
+            while(true) {
+                var cigUpc = prompt('UPC => ').toLowerCase().trim();
+
+                if(cigUpc === 'q' || cigUpc === 'quit' || cigUpc === 'e' || cigUpc === 'exit')
+                break;
+
+                if(!cigDb[cigUpc] || cigUpc.length <= 3 || !isNumeric(cigUpc)) {
+                    console.log('Please enter a valid cigarette UPC code.\n');
+                    continue;
+                }
+
+                // Cigarette UPC was found in local DB, add += 1 to cigCnt object in which contains the cig name.
+                // First check if the specified cig is on the list, if not set 1, otherwise do += 1.
+                if(!cigCnt[cigDb[cigUpc]])
+                cigCnt[cigDb[cigUpc]] = 1;
+                else
+                cigCnt[cigDb[cigUpc]] += 1;
+
+                console.log(`\n====================\nAdded +1 to\n${cigDb[cigUpc]} (~${cigCnt[cigDb[cigUpc]]})\n====================\n`);
+            }
             break;
         default:
             console.log(`Invalid dash-cmd found => ${cmd}`);
