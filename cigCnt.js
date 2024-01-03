@@ -36,7 +36,7 @@ function handleDashCmd(cmd) {
     switch(cmd) {
         case "help":
         case "-h":
-            console.log('\nCommand List\n====================\n-h/help - Shows list of commands.\ncls/clear - Simply clears your console.\ncigdblist - Shows current cigs in local DB.\ncigcntlist - Shows current cigs w/amount from count list.\ncigadd - Allows imports of cigs to local DB.\ncigcnt - Initiates UPC scan to add onto cig count list.\n====================\n');
+            console.log('\nCommand List\n====================\n-h/help - Shows list of commands.\ncls/clear - Simply clears your console.\ncigdblist - Shows current cigs in local DB.\ncigcntlist - Shows current cigs w/amount from count list.\ncigadd - Allows imports of cigs to local DB.\ncigcnt - Initiates UPC scan to add onto cig count list.\n\t* q/quit/e/exit - Exits cig counter.\n\t* show - Same as "cigcntlist" cmd.\n====================\n');
             break;
         case "cls":
         case "clear":
@@ -89,18 +89,29 @@ function handleDashCmd(cmd) {
                 fs.writeFileSync(cigFile, JSON.stringify(cigDb, null, 4));
                 console.log(`\n====================\nSuccessfully Inserted:\n${cigUpc}\n====================`);
                 
-                if(prompt('Would you like to add another? [Y/n]: ', 'y').toLowerCase().trim() === 'n')
-                break;
+                if(prompt('Would you like to add another? [Y/n]: ', 'y').toLowerCase().trim() === 'n') {
+                    console.clear();
+                    break;
+                }
             }
             break;
         case "cigcnt":
             console.log('\n======================\nCigarette Counter\n======================\n');
 
             while(true) {
-                var cigUpc = prompt('UPC => ').toLowerCase().trim();
+                var cigUpc = prompt('SUB-CMD/UPC => ').toLowerCase().trim();
 
-                if(cigUpc === 'q' || cigUpc === 'quit' || cigUpc === 'e' || cigUpc === 'exit')
-                break;
+                // Allow client to quit the counter and retun to dash.
+                if(cigUpc === 'q' || cigUpc === 'quit' || cigUpc === 'e' || cigUpc === 'exit') {
+                    console.clear();
+                    break;
+                }
+
+                // Allow client to view cig list w/out exiting to dash.
+                if(cigUpc === 'show') {
+                    handleDashCmd('cigcntlist');
+                    continue;
+                }
 
                 if(!cigDb[cigUpc] || cigUpc.length <= 3 || !isNumeric(cigUpc)) {
                     console.log('Please enter a valid cigarette UPC code.\n');
