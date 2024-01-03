@@ -95,7 +95,7 @@ function handleDashCmd(cmd) {
             break;
         case "cigcnt":
             console.log('\n======================\nCigarette Count\n======================\n');
-
+            
 
             break;
         default:
