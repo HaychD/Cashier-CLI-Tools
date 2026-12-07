@@ -1,0 +1,1 @@
+Just a basic drawer calculator and cig counter I put together in JS when I was working a quick part time cashier job. This has likely already been done many times and in better ways, but just wanted to post here anyways as an example
